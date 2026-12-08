@@ -1,10 +1,10 @@
 import json
+from datetime import date
 
 import httpx
 import polars as pl
-from datetime import date
 from etl.indicadores_disponibles import HEADERS, PATH_DATA_RAW
-from etl.set_parameters import set_parameters, generar_rangos_mensuales
+from etl.set_parameters import generar_rangos_mensuales, set_parameters
 
 
 def cargar_indicadores_seleccionados() -> dict:
