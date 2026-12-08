@@ -48,7 +48,11 @@ def fusionar_datos_indicadores(indicador: int) -> bool:
 if __name__ == "__main__":
     INDICADORES_SELECCIONADOS = cargar_indicadores_seleccionados()
 
-    RESULTADO = {indicador : fusionar_datos_indicadores(indicador) for indicador, _ in INDICADORES_SELECCIONADOS.items()}
-
-    if False in RESULTADO.values():
+    resultado = {indicador : fusionar_datos_indicadores(indicador) for indicador, _ in INDICADORES_SELECCIONADOS.items()}
+    
+    fallidos = [ind for ind, ok in resultado.items() if not ok]
+    print(f"\nCompletados: {len(resultado) - len(fallidos)}/{len(resultado)}")
+    if fallidos:
+        print(f"Pendientes/fallidos: {fallidos}")
+    if False in resultado.values():
         raise RuntimeError("Ha habido fallos al fusionar los datos. Revisar los datos completos.")
